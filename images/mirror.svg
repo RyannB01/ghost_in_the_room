@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <defs>
+    <radialGradient id="vign" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.88)"/>
+    </radialGradient>
+    <radialGradient id="vign2" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.95)"/>
+    </radialGradient>
+    <filter id="blur1"><feGaussianBlur stdDeviation="1"/></filter>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="blur5"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feBlend in="SourceGraphic" mode="multiply" result="blend"/>
+      <feComposite in="blend" in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+  <rect width="400" height="500" fill="#060508"/>
+  <!-- wall -->
+  <rect x="0" y="0" width="400" height="500" fill="#070608"/>
+  <!-- outer frame ornate -->
+  <rect x="80" y="20" width="240" height="440" rx="8" fill="#2a2818"/>
+  <!-- frame inner bevel -->
+  <rect x="92" y="32" width="216" height="416" rx="6" fill="#1e1c10"/>
+  <!-- glass surface - very dark, slight blue-grey -->
+  <rect x="102" y="42" width="196" height="396" rx="4" fill="#08090e"/>
+  <!-- reflection: a dark shadowed room, slightly different -->
+  <rect x="102" y="42" width="196" height="396" rx="4" fill="#05060c"/>
+  <!-- ghostly outline in reflection — just barely visible -->
+  <ellipse cx="200" cy="200" rx="30" ry="40" fill="rgba(140,150,170,0.04)" filter="url(#blur5)"/>
+  <!-- glass sheen diagonal -->
+  <path d="M102,42 L180,42 L102,120 Z" fill="rgba(255,255,255,0.025)"/>
+  <!-- glass bottom reflection of candle — tiny warm smear -->
+  <ellipse cx="200" cy="390" rx="20" ry="8" fill="rgba(140,100,30,0.08)" filter="url(#blur3)"/>
+  <!-- frame ornament corners -->
+  <circle cx="92" cy="32" r="10" fill="#2a2818"/>
+  <circle cx="308" cy="32" r="10" fill="#2a2818"/>
+  <circle cx="92" cy="448" r="10" fill="#2a2818"/>
+  <circle cx="308" cy="448" r="10" fill="#2a2818"/>
+  <!-- top arch ornament -->
+  <path d="M120,32 Q200,8 280,32" fill="none" stroke="#2a2818" stroke-width="8"/>
+  <ellipse cx="200" cy="22" rx="12" ry="10" fill="#2a2818"/>
+  <!-- tarnish streaks on frame -->
+  <line x1="90" y1="80" x2="92" y2="150" stroke="rgba(0,0,0,0.3)" stroke-width="4"/>
+  <line x1="308" y1="200" x2="308" y2="280" stroke="rgba(0,0,0,0.3)" stroke-width="4"/>
+  <!-- vignette -->
+  <rect width="400" height="500" fill="url(#vign)"/>
+</svg>

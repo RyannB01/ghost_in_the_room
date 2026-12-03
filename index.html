@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Haunted Room — Gallery of Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Atmospheric background -->
+  <div id="atmosphere">
+    <div class="fog fog-1"></div>
+    <div class="fog fog-2"></div>
+    <div id="dust-container"></div>
+  </div>
+
+  <!-- Start screen -->
+  <div id="start-screen">
+    <h1>The Haunted Room</h1>
+    <p>Thirteen objects. Thirteen stories.<br>The ghost knows them all.<br>Choose one — and listen.</p>
+    <button id="enter-btn">Enter the Gallery</button>
+    <p id="voice-hint">Turn on your sound for the full experience.</p>
+  </div>
+
+  <!-- Gallery / Carousel -->
+  <div id="gallery" class="hidden">
+    <h2 id="gallery-title">The Collection</h2>
+    <div id="carousel">
+      <button id="prev-btn" class="nav-btn" aria-label="Previous">‹</button>
+      <div id="carousel-stage"></div>
+      <button id="next-btn" class="nav-btn" aria-label="Next">›</button>
+    </div>
+    <div id="carousel-hint">Click the card to hear its story &nbsp;·&nbsp; Scroll, swipe, or use ← → to browse</div>
+  </div>
+
+  <!-- Red theater curtains -->
+  <div id="curtain-left"></div>
+  <div id="curtain-right"></div>
+  <div id="curtain-rod"></div>
+
+  <!-- Story overlay (revealed when curtains open) -->
+  <div id="story-overlay" class="hidden">
+    <div id="story-panel">
+      <div id="story-header">
+        <h2 id="story-title"></h2>
+        <div id="story-divider"></div>
+      </div>
+      <div id="story-body"></div>
+      <div id="story-footer">
+        <div id="audio-indicator">
+          <span class="audio-dot"></span>
+          <span id="audio-label">The ghost is speaking…</span>
+        </div>
+        <button id="story-close-btn">Return to the Gallery</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TTS toggle -->
+  <div id="tts-toggle" title="Toggle ghost voice">🔊</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
