@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <defs>
+    <radialGradient id="vign" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.88)"/>
+    </radialGradient>
+    <radialGradient id="vign2" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.95)"/>
+    </radialGradient>
+    <filter id="blur1"><feGaussianBlur stdDeviation="1"/></filter>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="blur5"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feBlend in="SourceGraphic" mode="multiply" result="blend"/>
+      <feComposite in="blend" in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+  <rect width="400" height="500" fill="#060405"/>
+  <!-- floor boards -->
+  <rect x="0" y="380" width="400" height="120" fill="#080606"/>
+  <line x1="0" y1="395" x2="400" y2="395" stroke="#060404" stroke-width="1.5"/>
+  <line x1="0" y1="420" x2="400" y2="420" stroke="#060404" stroke-width="1"/>
+  <line x1="0" y1="445" x2="400" y2="445" stroke="#060404" stroke-width="1"/>
+  <!-- wallpaper hint -->
+  <rect x="0" y="0" width="400" height="380" fill="#07050a"/>
+  <!-- chair shadow on floor -->
+  <ellipse cx="200" cy="390" rx="90" ry="12" fill="rgba(0,0,0,0.5)" filter="url(#blur3)"/>
+  <!-- rockers -->
+  <path d="M120,378 Q200,350 280,378" fill="none" stroke="#2a1e14" stroke-width="10" stroke-linecap="round"/>
+  <!-- rear legs -->
+  <line x1="150" y1="370" x2="168" y2="260" stroke="#2a1e14" stroke-width="8" stroke-linecap="round"/>
+  <line x1="250" y1="370" x2="232" y2="260" stroke="#2a1e14" stroke-width="8" stroke-linecap="round"/>
+  <!-- front legs -->
+  <line x1="145" y1="372" x2="155" y2="310" stroke="#2a1e14" stroke-width="7" stroke-linecap="round"/>
+  <line x1="255" y1="372" x2="245" y2="310" stroke="#2a1e14" stroke-width="7" stroke-linecap="round"/>
+  <!-- seat -->
+  <rect x="148" y="258" width="104" height="20" rx="4" fill="#2a1e14"/>
+  <!-- armrests -->
+  <path d="M155,260 Q148,240 152,220" stroke="#2a1e14" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M245,260 Q252,240 248,220" stroke="#2a1e14" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <rect x="145" y="218" width="18" height="6" rx="3" fill="#2a1e14"/>
+  <rect x="237" y="218" width="18" height="6" rx="3" fill="#2a1e14"/>
+  <!-- backrest upright -->
+  <line x1="162" y1="260" x2="158" y2="130" stroke="#2a1e14" stroke-width="8" stroke-linecap="round"/>
+  <line x1="238" y1="260" x2="242" y2="130" stroke="#2a1e14" stroke-width="8" stroke-linecap="round"/>
+  <!-- backrest slats -->
+  <line x1="160" y1="150" x2="240" y2="150" stroke="#281c12" stroke-width="5" stroke-linecap="round"/><line x1="160" y1="170" x2="240" y2="170" stroke="#281c12" stroke-width="5" stroke-linecap="round"/><line x1="160" y1="190" x2="240" y2="190" stroke="#281c12" stroke-width="5" stroke-linecap="round"/><line x1="160" y1="210" x2="240" y2="210" stroke="#281c12" stroke-width="5" stroke-linecap="round"/><line x1="160" y1="230" x2="240" y2="230" stroke="#281c12" stroke-width="5" stroke-linecap="round"/>
+  <!-- top rail -->
+  <path d="M155,130 Q200,118 245,130" stroke="#2a1e14" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <!-- vignette — extra dark -->
+  <rect width="400" height="500" fill="url(#vign2)" opacity="0.7"/>
+  <rect width="400" height="500" fill="url(#vign)"/>
+</svg>

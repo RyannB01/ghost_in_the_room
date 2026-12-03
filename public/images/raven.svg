@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <defs>
+    <radialGradient id="vign" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.88)"/>
+    </radialGradient>
+    <radialGradient id="vign2" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.95)"/>
+    </radialGradient>
+    <filter id="blur1"><feGaussianBlur stdDeviation="1"/></filter>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="blur5"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feBlend in="SourceGraphic" mode="multiply" result="blend"/>
+      <feComposite in="blend" in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+  <rect width="400" height="500" fill="#04040a"/>
+  <!-- misty background gradient -->
+  <radialGradient id="mistBg" cx="50%" cy="60%" r="70%">
+    <stop offset="0%" stop-color="#09080e"/>
+    <stop offset="100%" stop-color="#020208"/>
+  </radialGradient>
+  <rect width="400" height="500" fill="url(#mistBg)"/>
+  <!-- perch stand base -->
+  <ellipse cx="200" cy="468" rx="55" ry="10" fill="#100c08"/>
+  <!-- perch stand pole -->
+  <rect x="195" y="300" width="10" height="170" rx="3" fill="#100c08"/>
+  <!-- perch bar -->
+  <rect x="145" y="298" width="110" height="8" rx="4" fill="#120e08"/>
+  <!-- perch end caps -->
+  <circle cx="145" cy="302" r="6" fill="#180e08"/>
+  <circle cx="255" cy="302" r="6" fill="#180e08"/>
+  <!-- raven body — dark mass -->
+  <ellipse cx="200" cy="255" rx="52" ry="38" fill="#080808"/>
+  <!-- wing details -->
+  <path d="M155,260 Q138,275 142,310 Q165,295 178,275 Z" fill="#0a0a0a"/>
+  <path d="M245,260 Q262,275 258,310 Q235,295 222,275 Z" fill="#0a0a0a"/>
+  <!-- tail feathers -->
+  <path d="M172,285 Q168,320 175,340 L200,290 L225,340 Q232,320 228,285 Z" fill="#080808"/>
+  <!-- head -->
+  <ellipse cx="200" cy="225" rx="34" ry="32" fill="#080808"/>
+  <!-- beak — sharp, downward curved -->
+  <path d="M218,228 Q240,232 234,242 Q224,238 218,228Z" fill="#0d0d0d"/>
+  <path d="M218,228 Q236,235 234,242" stroke="#060606" stroke-width="1" fill="none"/>
+  <!-- glass eyes — slightly purple sheen -->
+  <circle cx="210" cy="220" r="8" fill="#06040a"/>
+  <circle cx="210" cy="220" r="6" fill="#120a18"/>
+  <circle cx="208" cy="218" r="2" fill="rgba(100,60,120,0.5)"/>
+  <circle cx="207" cy="217" r="1" fill="rgba(255,255,255,0.08)"/>
+  <!-- feather texture lines on body -->
+  <path d="M165,250 Q180,255 190,265" stroke="#0c0c0c" stroke-width="1.5" fill="none"/>
+  <path d="M160,265 Q175,268 185,278" stroke="#0c0c0c" stroke-width="1.5" fill="none"/>
+  <path d="M235,250 Q220,255 210,265" stroke="#0c0c0c" stroke-width="1.5" fill="none"/>
+  <!-- feet gripping perch -->
+  <path d="M182,297 Q178,305 170,308 M182,297 Q180,310 175,318 M182,297 Q184,310 178,320" 
+        stroke="#0d0908" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M218,297 Q222,305 230,308 M218,297 Q220,310 225,318 M218,297 Q216,310 222,320"
+        stroke="#0d0908" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- iridescent sheen on wing — very subtle blue-green -->
+  <path d="M155,260 Q175,245 200,255 Q180,260 165,275 Z" fill="rgba(20,30,50,0.25)"/>
+  <!-- vignette -->
+  <rect width="400" height="500" fill="url(#vign)"/>
+</svg>

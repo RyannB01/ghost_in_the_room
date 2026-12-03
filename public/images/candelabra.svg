@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <defs>
+    <radialGradient id="vign" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.88)"/>
+    </radialGradient>
+    <radialGradient id="vign2" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.95)"/>
+    </radialGradient>
+    <filter id="blur1"><feGaussianBlur stdDeviation="1"/></filter>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="blur5"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feBlend in="SourceGraphic" mode="multiply" result="blend"/>
+      <feComposite in="blend" in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+  <rect width="400" height="500" fill="#05040a"/>
+  <!-- table surface -->
+  <ellipse cx="200" cy="430" rx="130" ry="25" fill="#0a0808"/>
+  <rect x="70" y="420" width="260" height="80" fill="#0a0808"/>
+  <!-- table cloth drape -->
+  <path d="M70,430 Q200,415 330,430 L340,500 L60,500 Z" fill="#08060c"/>
+  <!-- stem base -->
+  <ellipse cx="200" cy="430" rx="45" ry="10" fill="#1a1408"/>
+  <!-- main stem -->
+  <rect x="195" y="230" width="10" height="200" fill="#1a1408"/>
+  <!-- stem detail orb -->
+  <ellipse cx="200" cy="310" rx="14" ry="10" fill="#1e1a0a"/>
+  <ellipse cx="200" cy="350" rx="10" ry="7" fill="#1e1a0a"/>
+  <!-- three arms -->
+  <path d="M200,230 Q160,210 140,195" stroke="#1e1a0a" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M200,230 Q200,208 200,190" stroke="#1e1a0a" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M200,230 Q240,210 260,195" stroke="#1e1a0a" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <!-- cup sockets -->
+  <ellipse cx="140" cy="195" rx="10" ry="5" fill="#1a1408"/>
+  <ellipse cx="200" cy="190" rx="10" ry="5" fill="#1a1408"/>
+  <ellipse cx="260" cy="195" rx="10" ry="5" fill="#1a1408"/>
+  <!-- candles -->
+  <rect x="134" y="140" width="12" height="58" rx="2" fill="#d8cc9e"/>
+  <rect x="194" y="135" width="12" height="58" rx="2" fill="#d8cc9e"/>
+  <rect x="254" y="140" width="12" height="58" rx="2" fill="#d8cc9e"/>
+  <!-- wax drips -->
+  <path d="M134,165 Q131,175 130,185" stroke="#d8cc9e" stroke-width="3" fill="none"/>
+  <path d="M146,170 Q148,180 147,190" stroke="#d8cc9e" stroke-width="2" fill="none"/>
+  <!-- flame glow halos -->
+  <ellipse cx="140" cy="135" rx="30" ry="30" fill="rgba(255,150,30,0.1)" filter="url(#blur5)"/>
+  <ellipse cx="200" cy="130" rx="35" ry="35" fill="rgba(255,150,30,0.12)" filter="url(#blur5)"/>
+  <ellipse cx="260" cy="135" rx="30" ry="30" fill="rgba(255,150,30,0.1)" filter="url(#blur5)"/>
+  <!-- flames -->
+  <path d="M140,128 Q146,138 142,150 Q139,142 136,150 Q132,138 140,128Z" fill="#ffb030"/>
+  <path d="M200,122 Q207,134 202,148 Q199,139 196,148 Q192,134 200,122Z" fill="#ffb030"/>
+  <path d="M260,128 Q266,138 262,150 Q259,142 256,150 Q252,138 260,128Z" fill="#ffb030"/>
+  <!-- bright inner flame -->
+  <path d="M140,132 Q144,140 141,148 Q139,142 137,148 Q134,140 140,132Z" fill="#fff080" opacity="0.8"/>
+  <path d="M200,126 Q204,136 201,146 Q199,140 197,146 Q194,136 200,126Z" fill="#fff080" opacity="0.8"/>
+  <path d="M260,132 Q264,140 261,148 Q259,142 257,148 Q254,140 260,132Z" fill="#fff080" opacity="0.8"/>
+  <!-- vignette -->
+  <rect width="400" height="500" fill="url(#vign)"/>
+</svg>
