@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Remind on save: no secrets in committed files",
+      "trigger": "PostFileSave",
+      "matcher": "\\.(js|mjs|py|json|md|env\\.example)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file was just saved. Quickly check: does the saved file contain any hardcoded secrets — API keys, tokens, passwords, or private URLs? If yes, flag it immediately and suggest moving the value to .env. If no secrets are found, do nothing and continue."
+      }
+    }
+  ]
+}
